@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Electronics Inventory Pro</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <h1>Electronics Inventory Pro</h1>
+
+    <nav>
+
+        <button class="nav-btn active" data-page="dashboard">
+            Dashboard
+        </button>
+
+        <button class="nav-btn" data-page="inventory">
+            Inventory
+        </button>
+
+        <button class="nav-btn" data-page="projects">
+            Projects
+        </button>
+
+        <button class="nav-btn" data-page="settings">
+            Settings
+        </button>
+
+    </nav>
+
+</header>
+
+<main>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page active">
+
+    <!-- PROFILE -->
+
+    <div class="glass profile-card">
+
+        <div class="profile-image-wrapper">
+
+            <img
+            id="profileImage"
+            src=""
+            alt="Profile">
+
+        </div>
+
+        <h2 id="profileName">
+            Your Name
+        </h2>
+
+        <input
+        type="text"
+        id="profileNameInput"
+        placeholder="Enter your name">
+
+        <input
+        type="file"
+        id="profileImageInput"
+        accept="image/*">
+
+        <button id="saveProfileBtn">
+            Save Profile
+        </button>
+
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats-grid">
+
+        <div class="glass stat-card">
+
+            <h3>Total Items</h3>
+
+            <span id="totalItems">
+                0
+            </span>
+
+        </div>
+
+        <div class="glass stat-card">
+
+            <h3>Total Quantity</h3>
+
+            <span id="totalQty">
+                0
+            </span>
+
+        </div>
+
+        <div class="glass stat-card">
+
+            <h3>Inventory Value</h3>
+
+            <span id="totalValue">
+                ₹0
+            </span>
+
+        </div>
+
+        <div class="glass stat-card">
+
+            <h3>Low Stock</h3>
+
+            <span id="lowStock">
+                0
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- RECENT ACTIVITY -->
+
+    <div class="glass">
+
+        <h2>
+            Recent Activity
+        </h2>
+
+        <div id="recentActivity">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INVENTORY -->
+
+<section id="inventory" class="page">
+
+    <div class="glass form-card">
+
+        <h2>
+            Add Component
+        </h2>
+
+        <form id="itemForm">
+
+            <input
+            type="hidden"
+            id="itemId">
+
+            <input
+            type="text"
+            id="itemName"
+            placeholder="Component Name"
+            required>
+
+            <input
+            type="text"
+            id="itemCategory"
+            placeholder="Category">
+
+            <input
+            type="number"
+            id="itemQty"
+            placeholder="Quantity"
+            required>
+
+            <input
+            type="number"
+            step="0.01"
+            id="itemPrice"
+            placeholder="Unit Price">
+
+            <input
+            type="number"
+            id="itemMinStock"
+            placeholder="Low Stock Limit">
+
+            <input
+            type="text"
+            id="itemLocation"
+            placeholder="Storage Location">
+
+            <textarea
+            id="itemNotes"
+            placeholder="Notes"></textarea>
+
+            <input
+            type="url"
+            id="itemImageUrl"
+            placeholder="Image URL">
+
+            <input
+            type="file"
+            id="itemImageFile"
+            accept="image/*">
+
+            <button type="submit">
+                Save Component
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="glass">
+
+        <input
+        type="text"
+        id="inventorySearch"
+        placeholder="Search Components">
+
+        <div id="inventoryList">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECT HUB -->
+
+<section id="projects" class="page">
+
+    <div class="glass form-card">
+
+        <h2>
+            Projects Hub
+        </h2>
+
+        <form id="projectForm">
+
+            <input
+            type="hidden"
+            id="projectId">
+
+            <input
+            type="text"
+            id="projectTitle"
+            placeholder="Project Title"
+            required>
+
+            <textarea
+            id="projectDescription"
+            placeholder="Description"></textarea>
+
+            <textarea
+            id="projectComponents"
+            placeholder="Components Used"></textarea>
+
+            <input
+            type="url"
+            id="projectLink"
+            placeholder="YouTube / Drive Link">
+
+            <!-- MULTIPLE IMAGES -->
+
+            <label>
+                Project Images
+            </label>
+
+            <input
+            type="file"
+            id="projectImages"
+            multiple
+            accept="image/*">
+
+            <!-- FILE STORAGE -->
+
+            <label>
+                Project Files
+            </label>
+
+            <input
+            type="file"
+            id="projectFiles"
+            multiple>
+
+            <button type="submit">
+                Save Project
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="glass">
+
+        <input
+        type="text"
+        id="projectSearch"
+        placeholder="Search Projects">
+
+        <div id="projectsList">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section id="settings" class="page">
+
+    <div class="glass settings-card">
+
+        <h2>
+            Backup & Restore
+        </h2>
+
+        <button id="exportBtn">
+            Export Backup
+        </button>
+
+        <input
+        type="file"
+        id="importFile"
+        accept=".json">
+
+        <button id="resetBtn">
+            Reset Database
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- TOAST -->
+
+<div id="toast">
+
+</div>
+
+<!-- CONFIRMATION MODAL -->
+
+<div id="modal" class="modal">
+
+    <div class="modal-content">
+
+        <h3>
+            Confirm Action
+        </h3>
+
+        <p id="modalText">
+
+        </p>
+
+        <div class="modal-buttons">
+
+            <button id="confirmBtn">
+                Confirm
+            </button>
+
+            <button id="cancelBtn">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
